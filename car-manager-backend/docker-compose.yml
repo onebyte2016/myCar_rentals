@@ -5,10 +5,12 @@ services:
     environment:
       POSTGRES_DB: car_database
       POSTGRES_USER: onebyte
-      POSTGRES_PASSWORD: ogbonna12345
+
+    env_file:
+      - .env.dev
 
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
 
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -26,7 +28,7 @@ services:
       - .:/app
 
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
 
     depends_on:
       - db
@@ -39,7 +41,7 @@ services:
       context: ../car_rental_frontend
       dockerfile: Dockerfile
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     env_file:
       - ../car_rental_frontend/.env.production
     depends_on:

@@ -27,11 +27,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-z-4_9p8*+3+c51q@ve$dm^bfaf(^vbxpyjybm46wnkvwf8m^v9'
+SECRET_KEY = os.getenv("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # DEBUG = os.getenv("DEBUG", "True") == "True"
-DEBUG = True
+DEBUG = os.getenv("DEBUG", "0") == "1" 
 
 # ALLOWED_HOSTS = []
 ALLOWED_HOSTS = ["*"]
@@ -114,7 +114,7 @@ DATABASES = {
         ),
         'NAME': os.getenv('POSTGRES_DB', 'car_database'),
         'USER': os.getenv('POSTGRES_USER', 'onebyte'),
-        'PASSWORD': os.getenv('POSTGRES_PASSWORD', 'ogbonna12345'),
+        'PASSWORD': os.getenv('POSTGRES_PASSWORD'),
         'HOST': os.getenv('POSTGRES_HOST', 'db'),
         'PORT': os.getenv('POSTGRES_PORT', '5432'),
     }
